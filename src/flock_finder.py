@@ -537,11 +537,14 @@ class Main_Thread():
 
             time.sleep(0.1); console.print(f"\n[bold red][-] Killing Background Threads.....\n")
 
-            total = len(Variables.ble_ai_cameras) + len(Variables.wifi_ai_cameras)
+            with LOCK:
+                ble_count  = len(Variables.ble_ai_cameras)
+                wifi_count = len(Variables.wifi_ai_cameras)
+            total = ble_count + wifi_count
 
             console.print("[bold red] =====  Found AI Cameras  ===== \n")
-            console.print(f"[bold yellow]BLE:[/bold yellow]   {len(Variables.ble_ai_cameras)}")
-            console.print(f"[bold yellow]WiFi:[/bold yellow]  {len(Variables.wifi_ai_cameras)}")
+            console.print(f"[bold yellow]BLE:[/bold yellow]   {ble_count}")
+            console.print(f"[bold yellow]WiFi:[/bold yellow]  {wifi_count}")
             console.print(f"[bold green]Total:[/bold green] {total}\n")
 
             console.print(f"[bold green]Program Duration:[bold yellow] {time_duration}")
