@@ -424,9 +424,6 @@ class DataBase():
 
         try:
 
-            if not path.exists():
-                with open(str(path), "w") as file: file.write(""); console.print(f"[bold green][+] flocks.json successfully made")
-
             with open(str(path), "a") as file: file.write(json.dumps(save_data) + "\n")
 
             if verbose: console.print(f"[+] War Results Successfully pushed to: {path}", style="bold green")
@@ -441,9 +438,6 @@ class DataBase():
         path = Path(__file__).parent.parent / "database" / "packets.json"
 
         try:
-
-            if not path.exists():
-                with open(str(path), "w") as file: file.write(""); console.print(f"[bold green][+] packets.json successfully made")
 
             with open(str(path), "a") as file: file.write(json.dumps(save_data) + "\n")
 
