@@ -224,13 +224,15 @@ class BLE_Sniffer():
         try:
 
             scanner = BleakScanner()
-            
+
 
             while Variables.BACKGROUND:
 
                 await scanner.start()
-                await asyncio.sleep(Variables.ble_scan_duration)
-                await scanner.stop()
+                try:
+                    await asyncio.sleep(Variables.ble_scan_duration)
+                finally:
+                    await scanner.stop()
                 devices = scanner.discovered_devices_and_advertisement_data
 
 
